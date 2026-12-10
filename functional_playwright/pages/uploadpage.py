@@ -36,14 +36,6 @@ class UploadPage:
         file_chooser_info.value.set_files([str(file_path) for file_path in file_paths])
         self.start_upload_button.click()
 
-        dataset_items = [
-            self.page.locator(".content-item").filter(has_text=file_path.name)
-            for file_path in file_paths
-        ]
-        for dataset_item in dataset_items:
-            expect(dataset_item).to_have_attribute("data-state", "ok")
-            expect(dataset_item).to_have_class(re.compile(r"\balert-success\b"))
-
         if self.close_upload_button.is_visible():
             upload_rows = self.page.locator(".upload-row")
             expect(upload_rows).to_have_count(len(file_paths))
@@ -56,6 +48,14 @@ class UploadPage:
                     upload_row.locator(".upload-percentage")
                 ).to_have_text("100%")
             self.close_upload_button.click()
+
+        dataset_items = [
+            self.page.locator(".content-item").filter(has_text=file_path.name)
+            for file_path in file_paths
+        ]
+        for dataset_item in dataset_items:
+            expect(dataset_item).to_have_attribute("data-state", "ok")
+            expect(dataset_item).to_have_class(re.compile(r"\balert-success\b"))
 
         for dataset_item, file_path in zip(dataset_items, file_paths):
             dataset_item.click()
