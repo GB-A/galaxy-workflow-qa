@@ -152,13 +152,10 @@ def galaxy_storage_state(
 
 @pytest.fixture
 def authenticated_page(
-    browser: Browser, base_url: str, galaxy_storage_state: str
+    new_context, galaxy_storage_state: str
 ):
     """Yield an authenticated Playwright page with an isolated browser context."""
-    context = browser.new_context(
-        base_url=base_url,
-        storage_state=galaxy_storage_state,
-    )
+    context = new_context(storage_state=galaxy_storage_state)
     try:
         yield context.new_page()
     finally:

@@ -86,7 +86,16 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get update && sudo apt-get install -y xvfb
-          xvfb-run --auto-servernum pytest -p allure_pytest_bdd --alluredir=reports/allure-results --clean-alluredir
+          xvfb-run --auto-servernum pytest -p allure_pytest_bdd --alluredir=reports/allure-results --clean-alluredir --tracing=on --output=test-results
+
+      - name: Upload Playwright traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Generate Allure HTML report
         if: always()
