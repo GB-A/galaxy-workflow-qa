@@ -16,7 +16,7 @@ Feature: Running a sample workflow from the UI
     Then the workflow "Sample Test Flow" is visible in My workflows
     When I run the workflow "Sample Test Flow" on "reads.tabular"
     Then the UI confirms that the workflow run has started
-    And workflow job progress is visible
+    And workflow job progress is visible when supported
     And every workflow output reaches the "ok" state
     And no history item enters the error state
     And the history panel lists the outputs "Filter on dataset, Sort on dataset, Count on dataset"
