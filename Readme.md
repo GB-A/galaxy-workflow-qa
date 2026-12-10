@@ -10,6 +10,7 @@ Issue Link | Issue Description |Pull Request detail
 [#1](https://github.com/GB-A/galaxy-workflow-qa/issues/1)|Ubuntu Docker Galaxy UI: Browse Files button not found in workflow upload step |[#PR Description Here ](https://github.com/GB-A/galaxy-workflow-qa/pull/4)
 
 # 🧬 Galaxy Workflow QA
+[Galaxy](https://galaxyproject.org/) is an open-source web-based platform for accessible, reproducible, and transparent data-intensive computational research (widely used in bioinformatics workflows such as sequence/read analysis and counting). 
 
 This repository contains Python-based automated tests for a locally hosted
 Galaxy instance. The current executable UI scenarios cover signing in,
