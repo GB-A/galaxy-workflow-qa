@@ -59,19 +59,22 @@ class WorkflowPage:
         expect(self.workflow_file_group).to_contain_text(file_path.name)
 
         self.confirm_import_button.click()
-        workflow_link = self.page.get_by_role(
-            "link", name=re.compile(re.escape(workflow_name))
-        ).first
-        expect(workflow_link).to_be_visible()
-        return workflow_link.inner_text().strip()
+        workflow_entry = self._workflow_entry(workflow_name)
+        expect(workflow_entry).to_be_visible()
+        return workflow_entry.inner_text().strip()
 
     def assert_workflow_visible(self, workflow_name: str) -> None:
         """Assert that the named workflow appears in the workflow list."""
-        expect(
-            self.page.get_by_role(
-                "link", name=re.compile(re.escape(workflow_name))
-            ).first
-        ).to_be_visible()
+        expect(self._workflow_entry(workflow_name)).to_be_visible()
+
+    def _workflow_entry(self, workflow_name: str) -> Locator:
+        """Locate a workflow by its accessible name or visible card title."""
+        name_pattern = re.compile(re.escape(workflow_name))
+        return self.page.get_by_role("link", name=name_pattern).or_(
+            self.page.locator(".g-card-title-truncate").filter(
+                has_text=name_pattern
+            )
+        ).first
 
     def run_workflow(self, input_name: str, workflow_id: str) -> None:
         """Start the specified workflow using the named dataset input."""
