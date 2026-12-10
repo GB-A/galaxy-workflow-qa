@@ -1,9 +1,13 @@
 [![Playwright CI](https://github.com/GB-A/galaxy-workflow-qa/actions/workflows/galaxy-tests.yml/badge.svg)](https://github.com/GB-A/galaxy-workflow-qa/actions/workflows/galaxy-tests.yml)
-
 ## Outstanding Issues:
-Issue Link | Issue Description
-| --- | --- |
-[#1](https://github.com/GB-A/galaxy-workflow-qa/issues/1)|Ubuntu Docker Galaxy UI: Browse Files button not found in workflow upload step |
+Issue Link | Issue Description |Pull Request detail
+| --- | --- | --- |
+[#3](https://github.com/GB-A/galaxy-workflow-qa/issues/3)|Fix the github action [Galaxy Integration tests ]step to retain the tracing conditionally | Tests pass on the branch , will create PR after verification of retention 
+
+## Recently Fixed Issues:
+Issue Link | Issue Description |Pull Request detail
+| --- | --- | --- |
+[#1](https://github.com/GB-A/galaxy-workflow-qa/issues/1)|Ubuntu Docker Galaxy UI: Browse Files button not found in workflow upload step |[#PR Description Here ](https://github.com/GB-A/galaxy-workflow-qa/pull/4)
 
 # 🧬 Galaxy Workflow QA
 
