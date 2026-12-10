@@ -16,7 +16,7 @@ class UploadPage:
             "button", name=re.compile(r"^(?:Browse Files|Choose local file)$")
         )
         self.start_upload_button = page.locator(
-            '[data-test-id="upload-method-inline-start"], #btn-start'
+            '[data-test-id="upload-method-inline-start"]:enabled, #btn-start:enabled'
         )
 
     def upload_file(self, file_path: Path) -> None:
