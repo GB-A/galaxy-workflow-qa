@@ -337,7 +337,7 @@ default through pytest configuration.
   the project maintainer reports that the local Galaxy setup with dev branch does not
   show the same issue. Treat this as an environment-specific discrepancy to
   investigate, not as a confirmed root cause or proof that Docker itself is
-  responsible.
+  responsible. --This is fixed in the  [main commit:06e00c2](https://github.com/GB-A/galaxy-workflow-qa/commit/06e00c2c84ad772b0d027993f0a57219cd20dbd8)
 - **Need to inspect a failed workflow:** use the workflow ID and dataset
   identifiers in the Allure failure context to locate the retained Galaxy
   resources.
