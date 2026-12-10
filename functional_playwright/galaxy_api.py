@@ -1,3 +1,4 @@
+import re
 from urllib.parse import quote, urljoin
 
 from playwright.sync_api import APIResponse, Page
@@ -19,6 +20,21 @@ class GalaxyApi:
         """Return the ID of the uniquely named Galaxy workflow."""
         records = self._get_records("/api/workflows")
         return self._find_id(records, workflow_name, "workflow")
+
+    def version_major(self) -> int:
+        """Return Galaxy's major version from its version endpoint."""
+        version = self._request("GET", "/api/version").json()
+        if not isinstance(version, dict):
+            raise TypeError("Expected a JSON object from Galaxy's version endpoint.")
+
+        major = version.get("version_major")
+        if not isinstance(major, str):
+            raise TypeError("Galaxy version response has no string 'version_major'.")
+
+        match = re.match(r"^(\d+)(?:\.|$)", major.strip())
+        if match is None:
+            raise ValueError(f"Invalid Galaxy major version: {major!r}.")
+        return int(match.group(1))
 
     def dataset_ids(self, history_id: str, dataset_name: str) -> tuple[str, str]:
         """Return the history-content ID and dataset ID for a named dataset."""

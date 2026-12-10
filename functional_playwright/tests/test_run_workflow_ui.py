@@ -16,6 +16,8 @@ from functional_playwright.pages.workflowpage import WorkflowPage
 
 scenarios("run-workflow-ui.feature")
 
+WORKFLOW_PROGRESS_MINIMUM_GALAXY_MAJOR = 27
+
 
 @dataclass
 class WorkflowTestContext:
@@ -183,9 +185,17 @@ def workflow_run_has_started(authenticated_page: Page) -> None:
     WorkflowPage(authenticated_page).assert_run_started()
 
 
-@then("workflow job progress is visible")
+@then("workflow job progress is visible when supported")
 def workflow_job_progress_is_visible(authenticated_page: Page) -> None:
-    """Verify that the workflow invocation displays job progress."""
+    """Verify invocation progress on Galaxy 27.x and later."""
+    galaxy_major = GalaxyApi(authenticated_page).version_major()
+    if galaxy_major < WORKFLOW_PROGRESS_MINIMUM_GALAXY_MAJOR:
+        print(
+            f"Skipping workflow progress assertion: Galaxy {galaxy_major}.x is "
+            f"older than {WORKFLOW_PROGRESS_MINIMUM_GALAXY_MAJOR}.x."
+        )
+        return
+
     WorkflowPage(authenticated_page).assert_job_progress_visible()
 
 

@@ -66,11 +66,18 @@ jobs:
             --env GALAXY_CONFIG_ADMIN_USERS=admin@galaxy.org \
             quay.io/bgruening/galaxy:latest
 
-      - name: Wait for Galaxy to become ready
+      - name: Wait for Galaxy and report its version
         run: |
           for attempt in $(seq 1 120); do
-            if curl --fail --silent --show-error http://127.0.0.1:8080/api/version >/dev/null 2>&1; then
+            if version_json=$(curl --fail --silent http://127.0.0.1:8080/api/version); then
               echo "Galaxy is ready."
+              echo "Galaxy API version: ${version_json}"
+              {
+                echo "### Galaxy API version"
+                echo '```json'
+                echo "${version_json}"
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             sleep 5
@@ -86,7 +93,16 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get update && sudo apt-get install -y xvfb
-          xvfb-run --auto-servernum pytest -p allure_pytest_bdd --alluredir=reports/allure-results --clean-alluredir
+          xvfb-run --auto-servernum pytest -p allure_pytest_bdd --alluredir=reports/allure-results --clean-alluredir --tracing=on --output=test-results
+
+      - name: Upload Playwright traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Generate Allure HTML report
         if: always()
